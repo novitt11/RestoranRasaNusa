@@ -1,0 +1,23 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
+
+class Menu extends Model
+{
+    use SoftDeletes;
+
+    protected $fillable = ['name', 'description', 'price', 'image', 'category', 'category_id', 'status'];
+
+    public function category()
+    {
+        return $this->belongsTo(Category::class);
+    }
+
+    public function promos()
+    {
+        return $this->hasMany(Promo::class);
+    }
+}
